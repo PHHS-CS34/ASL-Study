@@ -85,6 +85,7 @@ main {
 #flashcardsBody {
     justify-content: center;
     align-items: center;
+    gap: 1rem;
 }
 
 footer {
@@ -276,7 +277,7 @@ span {
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap balance;
+    flex-wrap: nowrap;
 
     gap: 2rem;
     width: fit-content;
@@ -289,7 +290,7 @@ span {
 #perspectiveCardDiv {
     flex: 0 1 auto;
 
-    width: 50rem;
+    width: min(60vw, 50rem);
     height: 30rem;
 
     transform-style: preserve-3d;
@@ -340,8 +341,8 @@ span {
     align-items: center;
     padding: 0;
     font-size: 2rem;
-    width: 10rem;
-    height: 10rem;
+    width: min(15vw, 10rem);
+    /*height: 10rem;*/
     aspect-ratio: 1 / 1;
 
     background-color: var(--color-background3);
@@ -568,9 +569,13 @@ span {
     aspect-ratio: 1 / 1;
 }
 
-@media only screen and (max-width: 1280px) {
+@media only screen and (max-aspect-ratio: 1/1) {
     #flashcardsBody .setupButton {
         width: min(7rem, 23vw);
+    }
+
+    #flashcardsFlexDiv {
+        flex-wrap: wrap;
     }
 
     .navigationButton {
@@ -590,7 +595,8 @@ span {
     #perspectiveCardDiv {
         width: 90vw;
     }
-
+}
+@media only screen and (max-width: 1280px) {
     footer p {
         padding: 0 5rem 0 0.8rem;
     }
