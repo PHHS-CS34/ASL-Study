@@ -114,7 +114,7 @@ function openSelectedFlash(){
 	for (let i = 0; i < unitsSelected.length; i++) {
 		sortedUnits.push(unitsSelected[i].id.slice(4));
 	}
-	gtag('event', 'start', {'type': 'flash', 'units': sortedUnits});
+	gtag('event', 'startStudy', {'type': 'flash', 'units': sortedUnits.join(',')});
     // if (unitsSelected.length !== 0){
     //     window.location.href = setUpLink("flash");
     // } else {
@@ -131,7 +131,7 @@ function openSelectedList(){
 	for (let i = 0; i < unitsSelected.length; i++) {
 		sortedUnits.push(unitsSelected[i].id.slice(4));
 	}
-	gtag('event', 'start', {'type': 'list', 'units': sortedUnits});
+	gtag('event', 'startStudy', {'type': 'list', 'units': sortedUnits.join(',')});
     window.location.href = setUpLink("list");
     // if (unitsSelected.length !== 0){
     //     window.location.href = setUpLink("list");
