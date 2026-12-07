@@ -108,6 +108,13 @@ function openSelectedFlash(){
     selectOpenPopup.style.display = "none";
     selectOpenPopup.close();
     window.location.href = setUpLink("flash");
+
+	let sortedUnits = [];
+
+	for (let i = 0; i < unitsSelected.length; i++) {
+		sortedUnits.push(unitsSelected[i].id.slice(4));
+	}
+	gtag('event', 'start', {'type': 'flash', 'units': sortedUnits});
     // if (unitsSelected.length !== 0){
     //     window.location.href = setUpLink("flash");
     // } else {
@@ -118,6 +125,13 @@ function openSelectedFlash(){
 function openSelectedList(){
     selectOpenPopup.style.display = "none";
     selectOpenPopup.close();
+	
+	let sortedUnits = [];
+
+	for (let i = 0; i < unitsSelected.length; i++) {
+		sortedUnits.push(unitsSelected[i].id.slice(4));
+	}
+	gtag('event', 'start', {'type': 'list', 'units': sortedUnits});
     window.location.href = setUpLink("list");
     // if (unitsSelected.length !== 0){
     //     window.location.href = setUpLink("list");
