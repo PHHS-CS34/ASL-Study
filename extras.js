@@ -172,21 +172,27 @@ function america() {
 
 // Christmas
 function christmas() {
-	const img = document.createElement("img");
+	const lights = document.createElement("img");
 
 	pageStyle.setProperty('--color-darkText', 'black');
 	pageStyle.setProperty('--color-lightText', 'black');
 
-	pageStyle.setProperty('--color-background1', '#000814');
-	pageStyle.setProperty('--color-background2', '#358600');
-	pageStyle.setProperty('--color-background3', '#ff002b');
-	pageStyle.setProperty('--color-background4', '#a50104');
+	pageStyle.setProperty('--color-background1', '#a4d688');
+	pageStyle.setProperty('--color-background2', '#388e3c');
+	pageStyle.setProperty('--color-background3', '#f44336');
+	pageStyle.setProperty('--color-background4', '#d32f2f');
 
-	img.src = "media/christmasLightsUpresRepeat.png";
-	img.id = "christmasLights";
+	lights.src = "media/christmasLightsUpresRepeat.png";
+	lights.id = "christmasLights";
 
-	document.body.appendChild(img);
+	document.body.appendChild(lights);
+
+	var present = document.createElement("img");
+	present.src = "media/PRESENT.png";
+	present.style.width = "10rem";
+	scatterX(present);
 }
+christmas();
 
 // Thanksgiving
 function thanksgiving() {}
@@ -286,20 +292,15 @@ function scatterX(image) {
 	image.style.position = "absolute";
 	image.style.bottom = "0";
 	image.style.zIndex = "-1";
-	// image.style.transform = "translateY(-50%)";
-	var scatterRandom = Math.random();
-	if (scatterRandom < 0.5) {
-		image.style.left = `${scatterRandom*100}%`;
+
+	if (Math.random() < 0.5) {
+		image.style.left = `${6+4*(2*Math.random()-1)}rem`;
 	}
 	else {
-		scatterRandom = 1-scatterRandom;
-		image.style.right = `${scatterRandom*100}%`;
+		image.style.right = `${4+2*(2*Math.random()-1)}rem`;
+	}
+	if (Math.random() < 0.5) {
+		image.style.transform = `scaleX(-1)`;
 	}
 	document.getElementsByTagName("main")[0].appendChild(image);
 }
-
-const myImage = document.createElement('img');
-myImage.src = "media/dude.png";
-myImage.style.width = "100px";
-myImage.style.height = "100px";
-scatterX(myImage);
