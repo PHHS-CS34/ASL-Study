@@ -64,7 +64,7 @@ dateFunction(halloweenTheme, [
 
 // Medina Theme
 // June (Birthday Month), RNG
-dateFunction(medinaPurple, dateRange(new Date(2026, 5, 1), new Date(6, 5, 30)));
+dateFunction(medinaPurple, dateRange(new Date(2026, 5, 1), new Date(2026, 5, 30)));
 rngFunction(medinaPurple, 100);
 
 // Old Home Picture
@@ -223,6 +223,8 @@ function medinaPurple() {
 
 // Old Home Picture
 
+// Utility Functions
+
 // Runs a function with a 1-in-chance probability.
 // Example: rngFunction(myEasterEgg, 10) gives a 1-in-10 chance.
 function rngFunction(iFunction, chance) {
@@ -280,29 +282,24 @@ function dateRange(startTime, endDate){
 	return dateList;
 }
 
-function scatterX(image, onBottom) {
+function scatterX(image) {
 	image.style.position = "absolute";
-
-	if (onBottom) {
-		image.style.top = "none";
-
-		image.style.bottom = "0";
+	image.style.bottom = "0";
+	image.style.zIndex = "-1";
+	// image.style.transform = "translateY(-50%)";
+	var scatterRandom = Math.random();
+	if (scatterRandom < 0.5) {
+		image.style.left = `${scatterRandom*100}%`;
 	}
 	else {
-		image.style.bottom = "none";
-
-		image.style.transform = "scaleY(-1)";
-		image.style.top = "0";
+		scatterRandom = 1-scatterRandom;
+		image.style.right = `${scatterRandom*100}%`;
 	}
-
-	if (Math.random() <= 0.5) {
-		image.style.right = "none";
-
-		image.style.left = "1rem";
-	}
-	else {
-		image.style.left = "none";
-
-		image.style.right = "1rem";
-	}
+	document.getElementsByTagName("main")[0].appendChild(image);
 }
+
+const myImage = document.createElement('img');
+myImage.src = "media/dude.png";
+myImage.style.width = "100px";
+myImage.style.height = "100px";
+scatterX(myImage);
