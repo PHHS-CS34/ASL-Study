@@ -1,5 +1,93 @@
 // use with if statement to do stuff only to the index.html
 const isIndex = document.body.id === "homeBody";
+const pageStyle = document.querySelector(':root').style;
+
+const today = new Date();
+
+// skew();
+// April 1st, along with secret button
+dateFunction(skew, new Date(2026, 3, 1));
+
+// america();
+// July 4, Memorial Day (Last Monday in May), Veterans Day (Nov 11), Presidents Day (3rd monday in february), Sep 11, Labor Day
+const memorialDay = dayOfWeekOfMonth(5,1,1);
+memorialDay.setDate(memorialDay.getDate()-7);
+dateFunction(america, [
+	new Date(2026,6,4),
+	memorialDay,
+	new Date(2026, 10, 11),
+	dayOfWeekOfMonth(1, 1, 3),
+	new Date(2026, 8, 11),
+	dayOfWeekOfMonth(8,1,1)
+]);
+
+// christmas();
+// Dec 1, 3rd friday of december to dec. 26
+dateFunction(christmas, [
+	new Date(2026, 11, 1),
+	dateRange(
+		dayOfWeekOfMonth(11, 5, 3),
+		new Date(2026,11,26)
+	)
+]);
+
+// occurs on load to either index or flashcards, page
+if (Number(sessionStorage.getItem("skew")) >= 1){
+	skew();
+}
+
+// increments the skew variable
+function incrementSkew(){
+	if (sessionStorage.getItem("skew")){
+		sessionStorage.setItem("skew",Number(sessionStorage.getItem("skew"))+1);
+	}
+	else {
+		sessionStorage.setItem("skew", 0);
+	}
+
+	if (Number(sessionStorage.getItem("skew")) === 1) skew();
+}
+
+function skew() {
+	let allElements = document.querySelectorAll("body *");
+	if (isIndex) allElements = document.querySelectorAll("main *");
+
+	for (const el of allElements) {
+		const randomValue = (Math.random()-0.5)*2*2;
+		el.style.rotate = `${randomValue}deg`;
+	}
+}
+
+function christmas() {
+	const img = document.createElement("img");
+
+	pageStyle.setProperty('--color-darkText', '#fcf300');
+	pageStyle.setProperty('--color-lightText', '#f7ee7f');
+
+	pageStyle.setProperty('--color-background1', '#000814');
+	pageStyle.setProperty('--color-background2', '#358600');
+	pageStyle.setProperty('--color-background3', '#ff002b');
+	pageStyle.setProperty('--color-background4', '#a50104');
+
+	img.src = "media/christmasLightsUpresRepeat.png";
+	img.id = "christmasLights";
+
+	document.body.appendChild(img);
+}
+
+function america() {
+	pageStyle.setProperty('--color-darkText', '#000000');
+	pageStyle.setProperty('--color-lightText', '#ede6e6');
+
+	pageStyle.setProperty('--color-background1', '#0A3161');
+	pageStyle.setProperty('--color-background2', '#0d76bd');
+	pageStyle.setProperty('--color-background3', '#B31942');
+	pageStyle.setProperty('--color-background4', '#0A3161');
+
+	pageStyle.backgroundImage = "URL(media/STARS.svg)";
+	pageStyle.backgroundRepeat = "repeat";
+	pageStyle.backgroundSize = "10rem";
+}
 
 const today = new Date();
 

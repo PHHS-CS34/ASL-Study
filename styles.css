@@ -1,13 +1,13 @@
 :root {
 	/* PHHS Theme */
 	/* Teal Green #006D5B */
-	--color-darkText: #000000;
+	--color-darkText: #092300;
 	--color-lightText: #ffe57b;
 
-	--color-background1: #7dbd77; /* Body and dialog background */
-	--color-background2: #44953c; /* Footer, container elements, and flashcard background */
+	--color-background1: #386641; /* Body and dialog background */
+	--color-background2: #6a994e; /* Footer, container elements, and flashcard background */
 	--color-background3: #ffe57b; /* Navigation buttons and setup/unit buttons background */
-	--color-background4: #124500; /* Card/container borders, unit dividers, help button outline/text, and selected button background */
+	--color-background4: #092300; /* Card/container borders, unit dividers, help button outline/text, and selected button background */
 
 	/* Debug coloring
 	To apply, uncomment this section
@@ -53,6 +53,9 @@ body {
 }
 
 footer {
+	display: flex;
+	gap: 1rem;
+	justify-content: center;
 	font-weight:600;
 	height: 3rem;
 	width: 100%;
@@ -61,6 +64,7 @@ footer {
 	text-align: center;
 	background-color: var(--color-background2);
 	max-height: 10%;
+	font-size: 1rem;
 }
 
 /* Widespread Containers */
@@ -225,7 +229,7 @@ dialog::backdrop{
 
 .card img {
 	height: 60%;
-	max-width: 90%
+	max-width: 90%;
 }
 
 .sideNumber {
@@ -318,6 +322,7 @@ dialog::backdrop{
 .helpButton {
 	height: 40px;
 	width: 40px;
+	display: flex;
 	border-radius: 3em;
 	border-width: 0px;
 	outline: 4px solid var(--color-background4);
@@ -327,11 +332,17 @@ dialog::backdrop{
 	background-color: var(--color-background3);
 	color: var(--color-background4);
 	cursor: pointer;
+	align-items: center;
+	justify-items: center;
+}
+
+.helpButton > p {
+	margin: auto;
+	color: var(--color-darkText);
 }
 
 .homeHelpImg {
 	height: 85%;
-
 }
 
 .setupButton{
@@ -341,7 +352,17 @@ dialog::backdrop{
 
 /* Easter Eggs*/
 
-/* Im so blank rn */
+#christmasLights {
+	position: absolute;
+	top: 0;
+	width: max(100vw, 70rem);
+	z-index: 1;
+}
+
+#secretButton{
+	width: 1px;
+	opacity: 0;
+}
 
 @media only screen and (max-width: 1280px){
 	#homeBody .setupButton {
