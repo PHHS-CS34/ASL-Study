@@ -89,6 +89,38 @@ function america() {
 	pageStyle.backgroundSize = "10rem";
 }
 
+// Halloween theme
+dateFunction(halloweenTheme, dayOfWeekOfMonth(9, 1, 1)); // first Monday of October
+dateFunction(halloweenTheme, new Date(2026, 9, 30)); // October 30th
+dateFunction(halloweenTheme, new Date(2026, 9, 31)); // October 31st
+const lastFridayOctober = dayOfWeekOfMonth(10, 5, 1);
+lastFridayOctober.setDate(lastFridayOctober.getDate() - 7);
+dateFunction(halloweenTheme, lastFridayOctober);
+
+// Purple theme for Medina's birthday
+dateFunction(medinaPurple, new Date());
+rngFunction(medinaPurple, 100);
+
+function medinaPurple() {
+	pageStyle.setProperty('--color-darkText', '#3c096c');
+	pageStyle.setProperty('--color-lightText', '#EDE7F6');
+
+	pageStyle.setProperty('--color-background1', '#4f518c');
+	pageStyle.setProperty('--color-background2', '#9683ec');
+	pageStyle.setProperty('--color-background3', '#d0c9ea');
+	pageStyle.setProperty('--color-background4', '#3c096c');
+}
+
+function halloweenTheme() {
+	pageStyle.setProperty('--color-darkText', '#ffc300');
+	pageStyle.setProperty('--color-lightText', '#EDE7F6');
+
+	pageStyle.setProperty('--color-background1', '#10002b');
+	pageStyle.setProperty('--color-background2', '#606c38');
+	pageStyle.setProperty('--color-background3', '#bd632f');
+	pageStyle.setProperty('--color-background4', '#1b4332');
+}
+
 const today = new Date();
 
 // Runs a function with a 1-in-chance probability.
