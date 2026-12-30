@@ -4,7 +4,101 @@ const pageStyle = document.querySelector(':root').style;
 
 const today = new Date();
 
-rngFunction(myDudeBackground, 1);
+// Function Toggling
+
+// Skew
+// April 1st, secret button
+dateFunction(skew, new Date(2026, 3, 1));
+
+// America
+// July 4, Memorial Day (Last Monday in May), Veterans Day (Nov 11), Presidents' Day (3rd monday in february), Sep 11, Labor Day
+const memorialDay = dayOfWeekOfMonth(5,1,1);
+memorialDay.setDate(memorialDay.getDate()-7);
+dateFunction(america, [
+	new Date(2026,6,4),
+	memorialDay,
+	new Date(2026, 10, 11),
+	dayOfWeekOfMonth(1, 1, 3),
+	new Date(2026, 8, 11),
+	dayOfWeekOfMonth(8,1,1)
+]);
+
+// Christmas
+// Dec 1, 3rd friday of december to dec. 26
+dateFunction(christmas, [
+	new Date(2026, 11, 1),
+	dateRange(
+		dayOfWeekOfMonth(11, 5, 3),
+		new Date(2026,11,26)
+	)
+]);
+
+// Thanksgiving
+// 1st monday of november, 3rd friday (last friday before Thanksgiving), Thanksgiving (Fourth thursday), day before
+dateFunction(thanksgiving, [
+
+]);
+
+// Halloween
+// 1st monday of october, last Friday of October, 30, 31
+const lastFridayOctober = dayOfWeekOfMonth(10, 5, 1);
+lastFridayOctober.setDate(lastFridayOctober.getDate() - 7);
+dateFunction(halloweenTheme, [
+	dayOfWeekOfMonth(9, 1, 1),
+	lastFridayOctober,
+	new Date(2026, 9, 30),
+	new Date(2026, 9, 31)
+]);
+
+// Hanukkah
+// Dates
+
+// Dude Background
+// RNG
+
+// Dude Jumpscare
+// RNG
+
+// Goat
+// Dates, RNG
+
+// Medina Theme
+// June (Birthday Month), RNG
+dateFunction(medinaPurple, dateRange(new Date(2026, 5, 1), new Date(6, 5, 30)));
+rngFunction(medinaPurple, 100);
+
+// Old Home Picture
+// Date, RNG
+
+// Function Declarations
+
+// Skew
+function skew() {
+	let allElements = document.querySelectorAll("body *");
+	if (isIndex) allElements = document.querySelectorAll("main *");
+
+	for (const el of allElements) {
+		const randomValue = (Math.random()-0.5)*2*2;
+		el.style.rotate = `${randomValue}deg`;
+	}
+}
+// occurs on load to either index or flashcards, page
+if (Number(sessionStorage.getItem("skew")) >= 1){
+	skew();
+}
+// increments the skew variable
+function incrementSkew(){
+	if (sessionStorage.getItem("skew")){
+		sessionStorage.setItem("skew",Number(sessionStorage.getItem("skew"))+1);
+	}
+	else {
+		sessionStorage.setItem("skew", 0);
+	}
+
+	if (Number(sessionStorage.getItem("skew")) === 1) skew();
+}
+
+// Dude
 function myDudeBackground(){
 	let body = document.body;
 	body.style.backgroundImage = "url(media/dudeTile.png)";
@@ -37,7 +131,7 @@ function myDudeBackground(){
 		dudeButton.style.width = "6rem";
 		dudeButton.style.height = "6rem";
 		dudeButton.dataset.uniton = "true";
-        dudeButton.onclick = function() {decideColorOfButton("dudedude");};
+		dudeButton.onclick = function() {decideColorOfButton("dudedude");};
 
 		let imageTinter = document.createElement("div");
 		imageTinter.id = "imageTinter";
@@ -59,80 +153,9 @@ function myDudeBackground(){
 
 		units17_24.after(dudeUnitContainer);
 	}
-
 }
 
-// skew();
-// April 1st, along with secret button
-dateFunction(skew, new Date(2026, 3, 1));
-
-// america();
-// July 4, Memorial Day (Last Monday in May), Veterans Day (Nov 11), Presidents Day (3rd monday in february), Sep 11, Labor Day
-const memorialDay = dayOfWeekOfMonth(5,1,1);
-memorialDay.setDate(memorialDay.getDate()-7);
-dateFunction(america, [
-	new Date(2026,6,4),
-	memorialDay,
-	new Date(2026, 10, 11),
-	dayOfWeekOfMonth(1, 1, 3),
-	new Date(2026, 8, 11),
-	dayOfWeekOfMonth(8,1,1)
-]);
-
-// christmas();
-// Dec 1, 3rd friday of december to dec. 26
-dateFunction(christmas, [
-	new Date(2026, 11, 1),
-	dateRange(
-		dayOfWeekOfMonth(11, 5, 3),
-		new Date(2026,11,26)
-	)
-]);
-
-// occurs on load to either index or flashcards, page
-if (Number(sessionStorage.getItem("skew")) >= 1){
-	skew();
-}
-
-// increments the skew variable
-function incrementSkew(){
-	if (sessionStorage.getItem("skew")){
-		sessionStorage.setItem("skew",Number(sessionStorage.getItem("skew"))+1);
-	}
-	else {
-		sessionStorage.setItem("skew", 0);
-	}
-
-	if (Number(sessionStorage.getItem("skew")) === 1) skew();
-}
-
-function skew() {
-	let allElements = document.querySelectorAll("body *");
-	if (isIndex) allElements = document.querySelectorAll("main *");
-
-	for (const el of allElements) {
-		const randomValue = (Math.random()-0.5)*2*2;
-		el.style.rotate = `${randomValue}deg`;
-	}
-}
-
-function christmas() {
-	const img = document.createElement("img");
-
-	pageStyle.setProperty('--color-darkText', '#fcf300');
-	pageStyle.setProperty('--color-lightText', '#f7ee7f');
-
-	pageStyle.setProperty('--color-background1', '#000814');
-	pageStyle.setProperty('--color-background2', '#358600');
-	pageStyle.setProperty('--color-background3', '#ff002b');
-	pageStyle.setProperty('--color-background4', '#a50104');
-
-	img.src = "media/christmasLightsUpresRepeat.png";
-	img.id = "christmasLights";
-
-	document.body.appendChild(img);
-}
-
+// America
 function america() {
 	pageStyle.setProperty('--color-darkText', '#000000');
 	pageStyle.setProperty('--color-lightText', '#ede6e6');
@@ -147,18 +170,47 @@ function america() {
 	pageStyle.backgroundSize = "10rem";
 }
 
-// Halloween theme
-dateFunction(halloweenTheme, dayOfWeekOfMonth(9, 1, 1)); // first Monday of October
-dateFunction(halloweenTheme, new Date(2026, 9, 30)); // October 30th
-dateFunction(halloweenTheme, new Date(2026, 9, 31)); // October 31st
-const lastFridayOctober = dayOfWeekOfMonth(10, 5, 1);
-lastFridayOctober.setDate(lastFridayOctober.getDate() - 7);
-dateFunction(halloweenTheme, lastFridayOctober);
+// Christmas
+function christmas() {
+	const img = document.createElement("img");
 
-// Purple theme for Medina's birthday
-dateFunction(medinaPurple, new Date());
-rngFunction(medinaPurple, 100);
+	pageStyle.setProperty('--color-darkText', 'black');
+	pageStyle.setProperty('--color-lightText', 'black');
 
+	pageStyle.setProperty('--color-background1', '#000814');
+	pageStyle.setProperty('--color-background2', '#358600');
+	pageStyle.setProperty('--color-background3', '#ff002b');
+	pageStyle.setProperty('--color-background4', '#a50104');
+
+	img.src = "media/christmasLightsUpresRepeat.png";
+	img.id = "christmasLights";
+
+	document.body.appendChild(img);
+}
+
+// Thanksgiving
+function thanksgiving() {}
+
+// Halloween
+function halloweenTheme() {
+	pageStyle.setProperty('--color-darkText', '#ffc300');
+	pageStyle.setProperty('--color-lightText', '#EDE7F6');
+
+	pageStyle.setProperty('--color-background1', '#10002b');
+	pageStyle.setProperty('--color-background2', '#606c38');
+	pageStyle.setProperty('--color-background3', '#bd632f');
+	pageStyle.setProperty('--color-background4', '#1b4332');
+}
+
+// Hanukkah
+
+// Dude Background
+
+// Dude Jumpscare
+
+// Goat
+
+// Medina Birthday
 function medinaPurple() {
 	pageStyle.setProperty('--color-darkText', '#3c096c');
 	pageStyle.setProperty('--color-lightText', '#EDE7F6');
@@ -169,15 +221,7 @@ function medinaPurple() {
 	pageStyle.setProperty('--color-background4', '#3c096c');
 }
 
-function halloweenTheme() {
-	pageStyle.setProperty('--color-darkText', '#ffc300');
-	pageStyle.setProperty('--color-lightText', '#EDE7F6');
-
-	pageStyle.setProperty('--color-background1', '#10002b');
-	pageStyle.setProperty('--color-background2', '#606c38');
-	pageStyle.setProperty('--color-background3', '#bd632f');
-	pageStyle.setProperty('--color-background4', '#1b4332');
-}
+// Old Home Picture
 
 // Runs a function with a 1-in-chance probability.
 // Example: rngFunction(myEasterEgg, 10) gives a 1-in-10 chance.
@@ -238,27 +282,27 @@ function dateRange(startTime, endDate){
 
 function scatterX(image, onBottom) {
 	image.style.position = "absolute";
-	
+
 	if (onBottom) {
 		image.style.top = "none";
-		
+
 		image.style.bottom = "0";
 	}
 	else {
 		image.style.bottom = "none";
-		
+
 		image.style.transform = "scaleY(-1)";
 		image.style.top = "0";
 	}
-	
+
 	if (Math.random() <= 0.5) {
 		image.style.right = "none";
-		
+
 		image.style.left = "1rem";
 	}
 	else {
 		image.style.left = "none";
-		
+
 		image.style.right = "1rem";
 	}
 }
