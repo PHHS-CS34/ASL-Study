@@ -1,14 +1,15 @@
 // use with if statement to do stuff only to the index.html
 const isIndex = document.body.id === "homeBody";
 const pageStyle = document.querySelector(':root').style;
-
 const today = new Date();
+
+let isSkewed = false;
 
 // Function Toggling
 
 // Skew
 // April 1st, secret button
-dateFunction(skew, new Date(2026, 3, 1));
+dateFunction(secretButtonClick, new Date(2026, 3, 1));
 
 // America
 // July 4, Memorial Day (Last Monday in May), Veterans Day (Nov 11), Presidents' Day (3rd monday in february), Sep 11, Labor Day
@@ -74,31 +75,76 @@ rngFunction(medinaPurple, 100);
 
 // Skew
 function skew() {
-	let allElements = document.querySelectorAll("body *");
-	if (isIndex) allElements = document.querySelectorAll("main *");
+	let allElements = document.querySelectorAll("main *");
 
 	for (const el of allElements) {
 		const randomValue = (Math.random()-0.5)*2*2;
 		el.style.rotate = `${randomValue}deg`;
 	}
 }
-// occurs on load to either index or flashcards, page
-if (Number(sessionStorage.getItem("skew")) >= 1){
-	skew();
-}
-// increments the skew variable
-function incrementSkew(){
-	if (sessionStorage.getItem("skew")){
-		sessionStorage.setItem("skew",Number(sessionStorage.getItem("skew"))+1);
-	}
-	else {
-		sessionStorage.setItem("skew", 0);
-	}
 
-	if (Number(sessionStorage.getItem("skew")) === 1) skew();
+function secretButtonClick(){
+	if (!isSkewed){
+		skew();
+		isSkewed = true;
+	}
 }
 
-// Dude
+// America
+function america() {
+	pageStyle.setProperty('--color-darkText', '#000000');
+	pageStyle.setProperty('--color-lightText', '#ede6e6');
+
+	pageStyle.setProperty('--color-background1', '#0A3161');
+	pageStyle.setProperty('--color-background2', '#0d76bd');
+	pageStyle.setProperty('--color-background3', '#B31942');
+	pageStyle.setProperty('--color-background4', '#0A3161');
+
+	pageStyle.backgroundImage = "URL(media/STARS.svg)";
+	pageStyle.backgroundRepeat = "repeat";
+	pageStyle.backgroundSize = "10rem";
+}
+
+// Christmas
+function christmas() {
+	const lights = document.createElement("img");
+
+	pageStyle.setProperty('--color-darkText', 'black');
+	pageStyle.setProperty('--color-lightText', 'black');
+
+	pageStyle.setProperty('--color-background1', '#a4d688');
+	pageStyle.setProperty('--color-background2', '#388e3c');
+	pageStyle.setProperty('--color-background3', '#f44336');
+	pageStyle.setProperty('--color-background4', '#d32f2f');
+
+	lights.src = "media/christmasLightsUpresRepeat.png";
+	lights.id = "christmasLights";
+
+	document.body.appendChild(lights);
+
+	var present = document.createElement("img");
+	present.src = "media/PRESENT.png";
+	present.style.width = "10rem";
+	scatterX(present);
+}
+
+// Thanksgiving
+function thanksgiving() {}
+
+// Halloween
+function halloweenTheme() {
+	pageStyle.setProperty('--color-darkText', '#ffc300');
+	pageStyle.setProperty('--color-lightText', '#EDE7F6');
+
+	pageStyle.setProperty('--color-background1', '#10002b');
+	pageStyle.setProperty('--color-background2', '#606c38');
+	pageStyle.setProperty('--color-background3', '#bd632f');
+	pageStyle.setProperty('--color-background4', '#1b4332');
+}
+
+// Hanukkah
+
+// Dude Background
 function myDudeBackground(){
 	let body = document.body;
 	body.style.backgroundImage = "url(media/dudeTile.png)";
@@ -154,63 +200,6 @@ function myDudeBackground(){
 		units17_24.after(dudeUnitContainer);
 	}
 }
-
-// America
-function america() {
-	pageStyle.setProperty('--color-darkText', '#000000');
-	pageStyle.setProperty('--color-lightText', '#ede6e6');
-
-	pageStyle.setProperty('--color-background1', '#0A3161');
-	pageStyle.setProperty('--color-background2', '#0d76bd');
-	pageStyle.setProperty('--color-background3', '#B31942');
-	pageStyle.setProperty('--color-background4', '#0A3161');
-
-	pageStyle.backgroundImage = "URL(media/STARS.svg)";
-	pageStyle.backgroundRepeat = "repeat";
-	pageStyle.backgroundSize = "10rem";
-}
-
-// Christmas
-function christmas() {
-	const lights = document.createElement("img");
-
-	pageStyle.setProperty('--color-darkText', 'black');
-	pageStyle.setProperty('--color-lightText', 'black');
-
-	pageStyle.setProperty('--color-background1', '#a4d688');
-	pageStyle.setProperty('--color-background2', '#388e3c');
-	pageStyle.setProperty('--color-background3', '#f44336');
-	pageStyle.setProperty('--color-background4', '#d32f2f');
-
-	lights.src = "media/christmasLightsUpresRepeat.png";
-	lights.id = "christmasLights";
-
-	document.body.appendChild(lights);
-
-	var present = document.createElement("img");
-	present.src = "media/PRESENT.png";
-	present.style.width = "10rem";
-	scatterX(present);
-}
-christmas();
-
-// Thanksgiving
-function thanksgiving() {}
-
-// Halloween
-function halloweenTheme() {
-	pageStyle.setProperty('--color-darkText', '#ffc300');
-	pageStyle.setProperty('--color-lightText', '#EDE7F6');
-
-	pageStyle.setProperty('--color-background1', '#10002b');
-	pageStyle.setProperty('--color-background2', '#606c38');
-	pageStyle.setProperty('--color-background3', '#bd632f');
-	pageStyle.setProperty('--color-background4', '#1b4332');
-}
-
-// Hanukkah
-
-// Dude Background
 
 // Dude Jumpscare
 
