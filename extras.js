@@ -4,6 +4,64 @@ const pageStyle = document.querySelector(':root').style;
 
 const today = new Date();
 
+rngFunction(myDudeBackground, 1);
+function myDudeBackground(){
+	let body = document.body;
+	body.style.backgroundImage = "url(media/dudeTile.png)";
+	body.style.backgroundRepeat = "repeat";
+	body.style.backgroundSize = "200px";
+	body.style.animation = "moveBackground 10s linear infinite";
+
+	const tint = document.createElement("div");
+	tint.id = "tintColor";
+	tint.style.zIndex = "-1";
+	tint.style.backgroundColor = "var(--color-background1)";
+	tint.style.position = "fixed";
+
+	document.body.style.isolation = "isolate";
+	document.body.prepend(tint);
+
+	if (document.body.id === "homeBody"){
+		document.getElementById("upToTwentyUnits").style.borderBottom = "0.4rem solid var(--color-background4)";
+		let units17_24 = document.getElementById("upToThirtyUnits");
+		units17_24.id = "upToTwentyUnits";
+
+		let dudeUnitContainer = document.createElement("div");
+		dudeUnitContainer.id = "upToThirtyUnits";
+		dudeUnitContainer.className = "roundedLargeElement divButtons";
+
+		let dudeButton = document.createElement("button");
+		dudeButton.className = "unitButton buttons";
+		dudeButton.title = "dude";
+		dudeButton.id = "dudedude";
+		dudeButton.style.width = "6rem";
+		dudeButton.style.height = "6rem";
+		dudeButton.dataset.uniton = "true";
+        dudeButton.onclick = function() {decideColorOfButton("dudedude");};
+
+		let imageTinter = document.createElement("div");
+		imageTinter.id = "imageTinter";
+
+		let dudeButtonImg = document.createElement("img");
+		dudeButtonImg.className = "unitText";
+		dudeButtonImg.src = "media/dude.png";
+		dudeButtonImg.style.maxWidth = "100%";
+
+		const tint = document.createElement("div");
+		tint.id = "tintColor";
+		tint.style.backgroundColor = "var(--color-background3)";
+
+		imageTinter.appendChild(dudeButtonImg);
+		imageTinter.appendChild(tint);
+
+		dudeButton.appendChild(imageTinter);
+		dudeUnitContainer.appendChild(dudeButton);
+
+		units17_24.after(dudeUnitContainer);
+	}
+
+}
+
 // skew();
 // April 1st, along with secret button
 dateFunction(skew, new Date(2026, 3, 1));
@@ -120,10 +178,6 @@ function halloweenTheme() {
 	pageStyle.setProperty('--color-background3', '#bd632f');
 	pageStyle.setProperty('--color-background4', '#1b4332');
 }
-
-const today = new Date();
-
-const today = new Date();
 
 // Runs a function with a 1-in-chance probability.
 // Example: rngFunction(myEasterEgg, 10) gives a 1-in-10 chance.
