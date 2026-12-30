@@ -123,6 +123,8 @@ function halloweenTheme() {
 
 const today = new Date();
 
+const today = new Date();
+
 // Runs a function with a 1-in-chance probability.
 // Example: rngFunction(myEasterEgg, 10) gives a 1-in-10 chance.
 function rngFunction(iFunction, chance) {
