@@ -389,7 +389,7 @@ dialog::backdrop{
 
 #secretButton{
 	aspect-ratio: 1 / 1;
-	opacity: 0.1;
+	opacity: 0;
 }
 
 @media only screen and (max-width: 1280px){
